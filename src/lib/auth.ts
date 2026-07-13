@@ -1,4 +1,4 @@
-import jwt from "jsonwebtoken";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import prisma from "./prisma";
 
 const JWT_SECRET = process.env.JWT_SECRET || "fallback_super_secret_jwt_key_hdxcloud";
@@ -16,8 +16,9 @@ export interface AdminSessionPayload {
   role: "ADMIN";
 }
 
-export function signToken(payload: any, expiresIn: string = "7d"): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn });
+export function signToken(payload: any, expiresIn: SignOptions["expiresIn"] = "7d"): string {
+  const options: SignOptions = { expiresIn };
+  return jwt.sign(payload, JWT_SECRET, options);
 }
 
 export function verifyToken(token: string): any {
